@@ -1,737 +1,213 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASHVA Gaming | سرور رول‌پلی</title>
-<style>
-  :root{
-    --bg:#0a0e14;
-    --bg2:#11161f;
-    --card:#161c28;
-    --card2:#1c2432;
-    --text:#e6edf3;
-    --muted:#8b98a8;
-    --border:#232c3a;
-    --accent:#3b82f6;
-    --accent2:#60a5fa;
-    --gold:#f59e0b;
-    --green:#22c55e;
-    --red:#ef4444;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;font-family:Tahoma,'Segoe UI',sans-serif}
-  body{background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.7}
-  a{color:inherit;text-decoration:none}
-
-  /* ===== ناوبری ===== */
-  nav{
-    position:sticky;top:0;z-index:100;
-    display:flex;align-items:center;justify-content:space-between;
-    padding:14px 28px;
-    background:rgba(10,14,20,.85);
-    backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--border);
-  }
-  .logo{
-    display:flex;align-items:center;gap:10px;
-    font-weight:bold;font-size:1.15rem;
-  }
-  .logo-icon{
-    width:34px;height:34px;border-radius:9px;
-    background:linear-gradient(135deg,var(--accent),var(--accent2));
-    display:grid;place-items:center;font-size:1.1rem;
-  }
-  .nav-links{display:flex;gap:22px;font-size:.9rem}
-  .nav-links a{color:var(--muted);transition:.2s}
-  .nav-links a:hover{color:var(--accent2)}
-  .nav-actions{display:flex;gap:10px;align-items:center}
-  .btn-login{
-    padding:8px 18px;border-radius:9px;
-    background:var(--card);border:1px solid var(--border);
-    color:var(--text);cursor:pointer;font-size:.85rem;transition:.2s;
-  }
-  .btn-login:hover{border-color:var(--accent);color:var(--accent2)}
-  .btn-register{
-    padding:8px 18px;border-radius:9px;
-    background:linear-gradient(90deg,var(--accent),var(--accent2));
-    color:#fff;border:none;cursor:pointer;font-size:.85rem;font-weight:bold;
-    transition:.2s;
-  }
-  .btn-register:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(59,130,246,.4)}
-
-  /* ===== Hero ===== */
-  .hero{
-    position:relative;
-    padding:80px 28px 60px;
-    text-align:center;
-    overflow:hidden;
-  }
-  .hero::before{
-    content:'';position:absolute;
-    top:-200px;left:50%;transform:translateX(-50%);
-    width:700px;height:700px;border-radius:50%;
-    background:radial-gradient(circle,rgba(59,130,246,.15),transparent 70%);
-    pointer-events:none;
-  }
-  .hero-badge{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:6px 16px;border-radius:99px;
-    background:var(--card);border:1px solid var(--border);
-    font-size:.8rem;color:var(--accent2);margin-bottom:20px;
-    position:relative;
-  }
-  .hero-badge .dot{
-    width:8px;height:8px;border-radius:50%;background:var(--green);
-    animation:pulse 2s infinite;
-  }
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-  .hero h1{
-    font-size:clamp(2rem,5vw,3.2rem);
-    margin-bottom:16px;line-height:1.3;
-    position:relative;
-  }
-  .hero h1 span{
-    background:linear-gradient(90deg,var(--accent),var(--accent2));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .hero p{
-    color:var(--muted);max-width:620px;margin:0 auto 30px;
-    font-size:1rem;line-height:2;position:relative;
-  }
-  .hero-buttons{
-    display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
-    position:relative;
-  }
-  .btn-primary{
-    padding:13px 32px;border-radius:11px;
-    background:linear-gradient(90deg,var(--accent),var(--accent2));
-    color:#fff;font-weight:bold;font-size:.95rem;
-    border:none;cursor:pointer;transition:.2s;
-    display:inline-flex;align-items:center;gap:8px;
-  }
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(59,130,246,.4)}
-  .btn-secondary{
-    padding:13px 32px;border-radius:11px;
-    background:var(--card);border:1px solid var(--border);
-    color:var(--text);font-size:.95rem;cursor:pointer;transition:.2s;
-    display:inline-flex;align-items:center;gap:8px;
-  }
-  .btn-secondary:hover{border-color:var(--accent)}
-
-  /* ===== بخش‌ها ===== */
-  section{padding:70px 28px;max-width:1200px;margin:0 auto}
-  .section-header{text-align:center;margin-bottom:50px}
-  .section-label{
-    display:inline-block;padding:4px 14px;border-radius:99px;
-    background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);
-    color:var(--accent2);font-size:.78rem;margin-bottom:12px;
-  }
-  .section-title{font-size:1.8rem;margin-bottom:10px}
-  .section-sub{color:var(--muted);font-size:.92rem}
-
-  /* ===== ۱. قابلیت‌ها ===== */
-  .features{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
-  }
-  .feature{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:18px;
-    padding:26px;
-    transition:.25s;
-    position:relative;
-    overflow:hidden;
-  }
-  .feature::before{
-    content:'';position:absolute;
-    top:0;left:0;right:0;height:2px;
-    background:linear-gradient(90deg,var(--accent),var(--accent2));
-    opacity:0;transition:.25s;
-  }
-  .feature:hover{
-    transform:translateY(-5px);
-    border-color:var(--accent);
-    box-shadow:0 16px 40px rgba(0,0,0,.4);
-  }
-  .feature:hover::before{opacity:1}
-  .feature-icon{
-    width:54px;height:54px;border-radius:14px;
-    background:rgba(59,130,246,.12);
-    display:grid;place-items:center;
-    font-size:1.6rem;margin-bottom:18px;
-  }
-  .feature h3{font-size:1.1rem;margin-bottom:8px}
-  .feature p{color:var(--muted);font-size:.86rem;line-height:1.9}
-
-  /* ===== ۲. انتخاب پلتفرم ===== */
-  .platforms{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:20px;
-    max-width:800px;
-    margin:0 auto;
-  }
-  .platform{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:18px;
-    padding:28px;
-    text-align:center;
-    transition:.25s;
-    cursor:pointer;
-  }
-  .platform:hover{
-    border-color:var(--accent);
-    transform:translateY(-4px);
-  }
-  .platform.selected{
-    border-color:var(--accent);
-    background:linear-gradient(180deg,var(--card),rgba(59,130,246,.08));
-  }
-  .platform-icon{font-size:2.4rem;margin-bottom:14px}
-  .platform h3{font-size:1.1rem;margin-bottom:6px}
-  .platform p{color:var(--muted);font-size:.82rem;margin-bottom:16px}
-  .platform .dl-btn{
-    padding:9px 22px;border-radius:9px;
-    background:var(--accent);color:#fff;border:none;
-    cursor:pointer;font-size:.85rem;font-weight:bold;
-    transition:.2s;
-  }
-  .platform .dl-btn:hover{background:var(--accent2)}
-
-  /* ===== ۳. آمار لحظه‌ای ===== */
-  .stats-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-    gap:16px;
-    margin-bottom:40px;
-  }
-  .stat-card{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:16px;
-    padding:20px;
-    transition:.25s;
-    position:relative;
-    overflow:hidden;
-  }
-  .stat-card:hover{
-    border-color:var(--accent);
-    transform:translateY(-3px);
-  }
-  .stat-card .stat-icon{
-    font-size:1.4rem;margin-bottom:10px;opacity:.8;
-  }
-  .stat-card .stat-value{
-    font-size:1.6rem;font-weight:bold;
-    color:var(--accent2);
-    margin-bottom:4px;
-    font-variant-numeric:tabular-nums;
-  }
-  .stat-card .stat-label{
-    color:var(--muted);font-size:.8rem;
-  }
-  .stat-card.highlight .stat-value{color:var(--gold)}
-  .stat-card.green .stat-value{color:var(--green)}
-
-  /* نمودار */
-  .chart-box{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:18px;
-    padding:24px;
-    margin-top:20px;
-  }
-  .chart-header{
-    display:flex;justify-content:space-between;align-items:center;
-    margin-bottom:20px;flex-wrap:wrap;gap:10px;
-  }
-  .chart-header h3{font-size:1rem}
-  .chart-header small{color:var(--muted);font-size:.78rem}
-  .chart{
-    height:200px;
-    display:flex;align-items:flex-end;gap:6px;
-    padding-top:20px;
-  }
-  .bar{
-    flex:1;
-    background:linear-gradient(180deg,var(--accent),rgba(59,130,246,.3));
-    border-radius:6px 6px 0 0;
-    min-height:4px;
-    transition:.3s;
-    position:relative;
-  }
-  .bar:hover{background:var(--accent2)}
-  .chart-labels{
-    display:flex;justify-content:space-between;
-    margin-top:10px;font-size:.7rem;color:var(--muted);
-  }
-
-  /* ===== ۴. پنل کاربری (NUCP) ===== */
-  .ucp-preview{
-    display:grid;
-    grid-template-columns:240px 1fr;
-    gap:0;
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:20px;
-    overflow:hidden;
-    min-height:480px;
-  }
-  .ucp-sidebar{
-    background:var(--bg2);
-    border-left:1px solid var(--border);
-    padding:20px 14px;
-  }
-  .ucp-user{
-    display:flex;align-items:center;gap:10px;
-    padding:10px;margin-bottom:16px;
-    background:var(--card);
-    border-radius:12px;
-  }
-  .ucp-avatar{
-    width:38px;height:38px;border-radius:50%;
-    background:linear-gradient(135deg,var(--accent),var(--accent2));
-    display:grid;place-items:center;font-weight:bold;font-size:.9rem;
-    flex-shrink:0;
-  }
-  .ucp-user .name{font-size:.85rem;font-weight:bold}
-  .ucp-user .role{font-size:.7rem;color:var(--muted)}
-  .ucp-menu{display:flex;flex-direction:column;gap:4px}
-  .ucp-menu a{
-    padding:9px 12px;border-radius:9px;
-    font-size:.82rem;color:var(--muted);
-    display:flex;align-items:center;gap:10px;
-    transition:.2s;cursor:pointer;
-  }
-  .ucp-menu a:hover{background:var(--card);color:var(--text)}
-  .ucp-menu a.active{background:var(--accent);color:#fff}
-  .ucp-main{padding:28px}
-  .ucp-main h3{font-size:1.1rem;margin-bottom:6px}
-  .ucp-main .sub{color:var(--muted);font-size:.82rem;margin-bottom:24px}
-  .ucp-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
-    gap:14px;
-  }
-  .ucp-item{
-    background:var(--bg2);
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:16px;
-  }
-  .ucp-item .val{font-size:1.2rem;font-weight:bold;color:var(--accent2)}
-  .ucp-item .lbl{font-size:.75rem;color:var(--muted);margin-top:4px}
-
-  /* ===== ۵. اطلاعات سرور ===== */
-  .server-info{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-    gap:16px;
-  }
-  .info-item{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:18px;
-    display:flex;align-items:center;gap:14px;
-  }
-  .info-item .icon{
-    width:42px;height:42px;border-radius:11px;
-    background:rgba(59,130,246,.12);
-    display:grid;place-items:center;font-size:1.2rem;
-    flex-shrink:0;
-  }
-  .info-item .lbl{font-size:.75rem;color:var(--muted)}
-  .info-item .val{font-size:.92rem;font-weight:bold}
-
-  /* ===== فوتر ===== */
-  footer{
-    background:var(--bg2);
-    border-top:1px solid var(--border);
-    padding:50px 28px 30px;
-  }
-  .footer-grid{
-    max-width:1200px;margin:0 auto;
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-    gap:30px;
-    margin-bottom:30px;
-  }
-  .footer-col h4{font-size:.9rem;margin-bottom:14px;color:var(--accent2)}
-  .footer-col a{
-    display:block;color:var(--muted);font-size:.82rem;
-    margin-bottom:8px;transition:.2s;
-  }
-  .footer-col a:hover{color:var(--text)}
-  .footer-bottom{
-    text-align:center;
-    padding-top:24px;
-    border-top:1px solid var(--border);
-    color:var(--muted);
-    font-size:.8rem;
-  }
-
-  /* ===== ریسپانسیو ===== */
-  @media(max-width:820px){
-    .nav-links{display:none}
-    .ucp-preview{grid-template-columns:1fr}
-    .ucp-sidebar{border-left:none;border-bottom:1px solid var(--border)}
-    .ucp-menu{flex-direction:row;overflow-x:auto;gap:6px}
-    .ucp-menu a{white-space:nowrap}
-  }
-  @media(max-width:500px){
-    section{padding:50px 18px}
-    .hero{padding:60px 18px 40px}
-    .hero-buttons{flex-direction:column}
-    .btn-primary,.btn-secondary{width:100%;justify-content:center}
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a0d">
+  <meta name="description" content="NANAS WORLD — دنیایی برای ساختن، پیشرفت و فرمانروایی.">
+  <title>NANAS WORLD | دنیای تو، امپراتوری تو</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+    :root{--bg:#090a0d;--panel:#111318;--panel2:#171a20;--gold:#e7b84f;--gold2:#ffdc83;--muted:#a6a7ad;--line:rgba(231,184,79,.18);--white:#f7f4ec}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{font-family:'Vazirmatn',Tahoma,sans-serif;background:var(--bg);color:var(--white);line-height:1.8;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;cursor:pointer}
+    .bg-glow{position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 75% 12%,rgba(171,116,29,.13),transparent 36%),radial-gradient(ellipse at 8% 55%,rgba(125,82,19,.08),transparent 30%)}
+    .container{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topbar{height:82px;display:flex;align-items:center;position:sticky;top:0;z-index:20;background:rgba(9,10,13,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;direction:ltr}
+    .brand-mark{width:45px;height:45px;border:1px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold2);font-weight:900;font-size:23px;box-shadow:0 0 24px #e7b84f20;transform:rotate(-4deg)}
+    .brand-name{font-family:Georgia,serif;font-size:20px;letter-spacing:2px;font-weight:bold}
+    .brand-name span{color:var(--gold)}
+    .links{display:flex;gap:27px;color:#c5c2ba;font-size:13px}
+    .links a{transition:.2s}.links a:hover{color:var(--gold2)}
+    .nav-cta,.btn{border:1px solid var(--gold);border-radius:9px;padding:10px 19px;background:linear-gradient(135deg,#f1cb73,#bd8426);color:#17120a;font-weight:800;font-size:13px;box-shadow:0 7px 25px #c38b2b20;transition:.25s}
+    .nav-cta:hover,.btn:hover{transform:translateY(-3px);filter:brightness(1.08)}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--gold);border-radius:8px;padding:6px 11px;font-size:20px}
+    .hero{min-height:670px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:28px;padding:72px 0 85px;position:relative}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold2);border:1px solid var(--line);background:#d6a53a0c;border-radius:30px;padding:6px 13px;font-size:12px;margin-bottom:23px}
+    .eyebrow i{width:7px;height:7px;border-radius:50%;background:#e8bd5d;box-shadow:0 0 12px #e8bd5d}
+    h1{font-size:clamp(43px,6vw,76px);line-height:1.13;letter-spacing:-2px;margin-bottom:22px}
+    h1 .gold{color:var(--gold2);text-shadow:0 5px 35px #d69d3a33}
+    .hero-copy{color:#b6b5b1;max-width:510px;font-size:15px;line-height:2.2;margin-bottom:30px}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+    .btn-outline{border:1px solid #ffffff32;color:#f1eee7;background:#ffffff08;border-radius:9px;padding:10px 20px;font-size:13px;font-weight:700;transition:.25s}
+    .btn-outline:hover{border-color:var(--gold);color:var(--gold2);transform:translateY(-3px)}
+    .hero-note{margin-top:24px;color:#777a81;font-size:11px}
+    .hero-art{min-height:440px;position:relative;display:grid;place-items:center}
+    .art-halo{position:absolute;width:390px;height:390px;border-radius:50%;border:1px solid #e7b84f2b;box-shadow:0 0 80px #bd84261b,inset 0 0 70px #bd842610}
+    .art-halo:before,.art-halo:after{content:"";position:absolute;border:1px dashed #e7b84f2c;border-radius:50%;inset:24px}
+    .art-halo:after{inset:-22px;border-style:solid;opacity:.35}
+    .castle{position:relative;width:min(100%,470px);height:380px;display:grid;place-items:center;filter:drop-shadow(0 25px 28px #000)}
+    .castle svg{width:100%;height:100%;overflow:visible}
+    .float-tag{position:absolute;background:#14161bdf;border:1px solid var(--line);padding:10px 14px;border-radius:11px;box-shadow:0 12px 30px #0008;font-size:12px;color:#e8e1d0}
+    .float-tag b{color:var(--gold2);display:block;font-size:15px}
+    .tag-one{top:45px;right:0}.tag-two{bottom:42px;left:0}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-22px;position:relative;z-index:2}
+    .stat{background:linear-gradient(145deg,#17191f,#101216);border:1px solid var(--line);border-radius:13px;padding:19px 22px;display:flex;align-items:center;gap:14px}
+    .stat-icon{width:43px;height:43px;display:grid;place-items:center;background:#e7b84f12;border:1px solid #e7b84f26;border-radius:12px;font-size:20px}
+    .stat strong{display:block;color:var(--gold2);font-size:19px;line-height:1.4}.stat small{color:#8e9098;font-size:11px}
+    section{padding:100px 0}
+    .section-head{text-align:center;margin-bottom:43px}
+    .section-kicker{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:800}
+    .section-head h2{font-size:clamp(27px,4vw,39px);margin:7px 0 8px}
+    .section-head p{color:#9699a0;font-size:13px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .feature{background:linear-gradient(145deg,#171a20,#101216);border:1px solid #ffffff0d;border-radius:16px;padding:27px 24px;min-height:210px;transition:.25s;position:relative;overflow:hidden}
+    .feature:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#d8a43a0c;left:-50px;bottom:-60px}
+    .feature:hover{transform:translateY(-6px);border-color:var(--line)}
+    .feature-icon{font-size:27px;width:55px;height:55px;border-radius:14px;background:#d9a83b12;display:grid;place-items:center;margin-bottom:17px}
+    .feature h3{font-size:17px;margin-bottom:8px}.feature p{font-size:12px;color:#999da5;line-height:2}
+    .showcase{background:linear-gradient(180deg,transparent,#111318 20%,#111318 80%,transparent);border-top:1px solid #ffffff08;border-bottom:1px solid #ffffff08}
+    .showcase-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+    .showcase-visual{min-height:330px;border-radius:18px;border:1px solid var(--line);background:radial-gradient(circle at 50% 45%,#6e4b1b50,transparent 55%),linear-gradient(145deg,#202027,#101116);display:grid;place-items:center;position:relative;overflow:hidden}
+    .showcase-visual:before{content:"";position:absolute;inset:18px;border:1px solid #e7b84f22;border-radius:12px}
+    .island{font-size:115px;filter:drop-shadow(0 18px 20px #000);z-index:1}
+    .showcase-copy h2{font-size:34px;line-height:1.4;margin:10px 0 16px}.showcase-copy p{color:#a1a2a8;font-size:13px;line-height:2.2;margin-bottom:20px}
+    .check-list{display:grid;gap:11px;color:#d4d0c7;font-size:13px}.check-list span:before{content:"✦";color:var(--gold);margin-left:10px}
+    .roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .road-card{border:1px solid #ffffff12;background:#121419;border-radius:14px;padding:22px;position:relative}
+    .road-number{font-family:Georgia,serif;color:#d6a33e;font-size:34px;opacity:.85}
+    .road-card h3{font-size:16px;margin:6px 0}.road-card p{color:#9699a0;font-size:12px}
+    .road-status{display:inline-block;margin-top:15px;padding:4px 10px;border-radius:30px;background:#d8a43a13;color:#e9c879;font-size:10px}
+    .cta{padding:0 0 100px}.cta-panel{border:1px solid #d6a33e55;border-radius:20px;padding:45px 30px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#9a6a242e,transparent 65%),#121419}
+    .cta-panel h2{font-size:32px}.cta-panel p{color:#a3a4aa;font-size:13px;margin:8px 0 22px}
+    footer{border-top:1px solid #ffffff10;padding:28px 0;color:#7f8289;font-size:11px}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-brand{font-family:Georgia,serif;letter-spacing:2px;color:#e8d8b5;font-size:15px;direction:ltr}.footer-brand span{color:var(--gold)}
+    .toast{position:fixed;bottom:22px;left:22px;z-index:50;background:#1a1d23;border:1px solid var(--line);color:#f5e8c9;padding:12px 17px;border-radius:10px;box-shadow:0 12px 30px #0009;opacity:0;transform:translateY(15px);transition:.3s;pointer-events:none;font-size:12px}.toast.show{opacity:1;transform:translateY(0)}
+    @media(max-width:850px){.links{gap:14px}.hero{grid-template-columns:1fr;padding-top:55px;text-align:center}.hero-copy{margin-inline:auto}.hero-actions{justify-content:center}.hero-art{min-height:390px;grid-row:1}.art-halo{width:320px;height:320px}.castle{height:330px;max-width:420px}.tag-one{right:7%}.tag-two{left:7%}.stats{margin-top:0}.showcase-grid{gap:25px}}
+    @media(max-width:650px){.container{width:min(100% - 28px,560px)}.topbar{height:70px}.menu-btn{display:block}.nav-cta{display:none}.links{display:none;position:absolute;top:69px;right:0;left:0;background:#101217;border-bottom:1px solid var(--line);padding:18px 25px;flex-direction:column;gap:13px}.links.open{display:flex}.brand-name{font-size:17px}.brand-mark{width:39px;height:39px}.hero{padding:32px 0 55px;gap:5px}.hero-art{min-height:320px}.castle{height:290px}.art-halo{width:260px;height:260px}.tag-one{top:20px}.tag-two{bottom:18px}h1{font-size:45px}.hero-copy{font-size:13px}.stats{grid-template-columns:1fr;gap:9px}.stat{padding:13px 17px}section{padding:72px 0}.features{grid-template-columns:1fr}.feature{min-height:auto}.showcase-grid{grid-template-columns:1fr}.showcase-visual{min-height:250px;order:2}.showcase-copy h2{font-size:27px}.roadmap{grid-template-columns:1fr}.cta-panel{padding:35px 18px}.cta-panel h2{font-size:26px}.footer-inner{flex-direction:column;text-align:center}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
 </head>
 <body>
+<div class="bg-glow"></div>
+<header class="topbar">
+  <div class="container nav">
+    <a class="brand" href="#home" aria-label="Nanas World">
+      <div class="brand-mark">N</div>
+      <div class="brand-name">NANAS <span>WORLD</span></div>
+    </a>
+    <nav class="links" id="navLinks">
+      <a href="#home">خانه</a><a href="#features">ویژگی‌ها</a><a href="#world">دنیای بازی</a><a href="#roadmap">مسیر توسعه</a><a href="#about">درباره ما</a>
+    </nav>
+    <a class="nav-cta" href="#about">به‌زودی در دسترس</a>
+    <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو">☰</button>
+  </div>
+</header>
 
-<!-- ===== ناوبری ===== -->
-<nav>
-  <div class="logo">
-    <div class="logo-icon">🎮</div>
-    <span>ASHVA Gaming</span>
-  </div>
-  <div class="nav-links">
-    <a href="#features">قابلیت‌ها</a>
-    <a href="#platforms">پلتفرم‌ها</a>
-    <a href="#stats">آمار</a>
-    <a href="#ucp">پنل کاربری</a>
-    <a href="#server">اطلاعات سرور</a>
-  </div>
-  <div class="nav-actions">
-    <button class="btn-login">ورود</button>
-    <button class="btn-register">ثبت‌نام</button>
-  </div>
-</nav>
-
-<!-- ===== Hero ===== -->
-<div class="hero">
-  <div class="hero-badge">
-    <span class="dot"></span>
-    سرور آنلاین است
-  </div>
-  <h1>به دنیای <span>ASHVA</span> خوش آمدی</h1>
-  <p>زندگی دوم خود را در دنیای رول‌پلی ASHVA بساز. هر تصمیم، داستان تو را شکل می‌دهد.</p>
-  <div class="hero-buttons">
-    <button class="btn-primary">🎮 شروع بازی</button>
-    <button class="btn-secondary">📖 راهنمای نصب</button>
-  </div>
-</div>
-
-<!-- ===== ۱. قابلیت‌ها ===== -->
-<section id="features">
-  <div class="section-header">
-    <span class="section-label">قابلیت‌ها</span>
-    <h2 class="section-title">چرا ASHVA؟</h2>
-    <p class="section-sub">چهار قابلیت اصلی که تجربه‌ی رول‌پلی را منحصر‌به‌فرد می‌کند.</p>
-  </div>
-  <div class="features">
-    <div class="feature">
-      <div class="feature-icon">🎭</div>
-      <h3>رول‌پلی واقعی</h3>
-      <p>زندگی دوم خود را بساز. هر تصمیم داستان تو را شکل می‌دهد.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">👥</div>
-      <h3>اقلیت‌های متنوع</h3>
-      <p>پلیس، مافیا، اورژانس یا غیرنظامی - مسیر خود را انتخاب کن.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">💰</div>
-      <h3>اقتصاد پویا</h3>
-      <p>خانه بخر، تجارت کن، ثروتمند شو.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">🆕</div>
-      <h3>محتوای جدید</h3>
-      <p>به‌روزرسانی‌های مداوم با ماشین‌ها، مشاغل و امکانات جدید.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ===== ۲. پلتفرم‌ها ===== -->
-<section id="platforms">
-  <div class="section-header">
-    <span class="section-label">پلتفرم‌ها</span>
-    <h2 class="section-title">دانلود و نصب</h2>
-    <p class="section-sub">پلتفرم خود را انتخاب کن و بازی را شروع کن.</p>
-  </div>
-  <div class="platforms">
-    <div class="platform selected">
-      <div class="platform-icon">💻</div>
-      <h3>ویندوز</h3>
-      <p>نسخه دسکتاپ</p>
-      <button class="dl-btn">دانلود</button>
-    </div>
-    <div class="platform">
-      <div class="platform-icon">📱</div>
-      <h3>اندروید</h3>
-      <p>نسخه موبایل</p>
-      <button class="dl-btn">دانلود</button>
-    </div>
-  </div>
-  <p style="text-align:center;color:var(--muted);font-size:.8rem;margin-top:20px;">
-    💡 ترافیک دانلود نیم‌بها محاسبه می‌شود
-  </p>
-</section>
-
-<!-- ===== ۳. آمار لحظه‌ای ===== -->
-<section id="stats">
-  <div class="section-header">
-    <span class="section-label">آمار</span>
-    <h2 class="section-title">آمار لحظه‌ای سرور</h2>
-    <p class="section-sub">داده‌های زنده از وضعیت سرور ASHVA.</p>
-  </div>
-
-  <div class="stats-grid">
-    <div class="stat-card green">
-      <div class="stat-icon">🟢</div>
-      <div class="stat-value">۰</div>
-      <div class="stat-label">بازیکنان آنلاین (بازی)</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon">👤</div>
-      <div class="stat-value">۰</div>
-      <div class="stat-label">کاربران آنلاین (پنل)</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon">🆕</div>
-      <div class="stat-value">۰</div>
-      <div class="stat-label">بازیکنان جدید (هفته اخیر)</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon">📊</div>
-      <div class="stat-value">۰</div>
-      <div class="stat-label">بازیکنان فعال (هفته اخیر)</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon">⏱️</div>
-      <div class="stat-value">۰</div>
-      <div class="stat-label">ساعات بازی این ماه</div>
-    </div>
-    <div class="stat-card highlight">
-      <div class="stat-icon">🏆</div>
-      <div class="stat-value">۰</div>
-      <div class="stat-label">فعال‌ترین بازیکن ماه</div>
-    </div>
-    <div class="stat-card highlight">
-      <div class="stat-icon">💎</div>
-      <div class="stat-value">۰</div>
-      <div class="stat-label">ثروت کل بازیکنان</div>
-    </div>
-    <div class="stat-card green">
-      <div class="stat-icon">⏳</div>
-      <div class="stat-value">۰</div>
-      <div class="stat-label">آپ‌تایم سرور</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon">🛡️</div>
-      <div class="stat-value">۰</div>
-      <div class="stat-label">کلن‌های فعال</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon">🌟</div>
-      <div class="stat-value">۰</div>
-      <div class="stat-label">جدیدترین بازیکن</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon">🏠</div>
-      <div class="stat-value">۰</div>
-      <div class="stat-label">خانه‌های خریداری شده</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon">🚗</div>
-      <div class="stat-value">۰</div>
-      <div class="stat-label">وسایل نقلیه فعال</div>
-    </div>
-  </div>
-
-  <div class="chart-box">
-    <div class="chart-header">
-      <h3>📈 نمودار بازیکنان آنلاین (۳۰ روز اخیر)</h3>
-      <small>آخرین به‌روزرسانی: ۰</small>
-    </div>
-    <div class="chart" id="chart"></div>
-    <div class="chart-labels">
-      <span>روز ۱</span>
-      <span>روز ۱۰</span>
-      <span>روز ۲۰</span>
-      <span>روز ۳۰</span>
-    </div>
-  </div>
-</section>
-
-<!-- ===== ۴. پنل کاربری (NUCP) ===== -->
-<section id="ucp">
-  <div class="section-header">
-    <span class="section-label">پنل کاربری</span>
-    <h2 class="section-title">پنل کاربری (NUCP)</h2>
-    <p class="section-sub">مدیریت کامل حساب کاربری، دارایی‌ها و اطلاعات.</p>
-  </div>
-
-  <div class="ucp-preview">
-    <div class="ucp-sidebar">
-      <div class="ucp-user">
-        <div class="ucp-avatar">؟</div>
-        <div>
-          <div class="name">کاربر مهمان</div>
-          <div class="role">نقش: کاربر</div>
+<main>
+  <div class="container">
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow"><i></i> دنیایی تازه در راه است</div>
+        <h1>دنیای خودت را<br><span class="gold">بساز و فرمانروایی کن</span></h1>
+        <p class="hero-copy">به NANAS WORLD خوش آمدی؛ جایی که هر تصمیم، قلمرو تو را شکل می‌دهد. دهکده‌ات را گسترش بده، نیروهایت را آماده کن و برای ساختن یک امپراتوری بزرگ قدم بردار.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#features">کشف دنیای بازی <span>✦</span></a>
+          <a class="btn-outline" href="#roadmap">مشاهده مسیر توسعه</a>
         </div>
+        <div class="hero-note">وب‌سایت رسمی معرفی بازی NANAS WORLD</div>
       </div>
-      <div class="ucp-menu">
-        <a class="active">🏠 داشبورد</a>
-        <a>👤 پروفایل</a>
-        <a>💰 دارایی‌ها</a>
-        <a>🚗 وسایل نقلیه</a>
-        <a>💼 شغل</a>
-        <a>👥 دوستان</a>
-        <a>📜 تاریخچه تغییر نام</a>
-        <a>⚖️ سوابق مجازات</a>
-        <a>🛡️ اقلیت‌ها</a>
-        <a>🎯 کلن‌ها</a>
-        <a>🔍 جستجوی کاربران</a>
-        <a>🔐 امنیت حساب</a>
-        <a>💳 تراکنش‌های طلا</a>
+      <div class="hero-art" aria-label="تصویر تزئینی قلعه فانتزی">
+        <div class="art-halo"></div>
+        <div class="castle">
+          <svg viewBox="0 0 500 390" role="img" aria-label="قلعه طلایی فانتزی">
+            <defs>
+              <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2d58a"/><stop offset=".48" stop-color="#a8752d"/><stop offset="1" stop-color="#493018"/></linearGradient>
+              <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#76502a"/><stop offset="1" stop-color="#211a17"/></linearGradient>
+              <linearGradient id="roof" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d57d"/><stop offset="1" stop-color="#8c4c1c"/></linearGradient>
+            </defs>
+            <ellipse cx="250" cy="345" rx="190" ry="24" fill="#000" opacity=".55"/>
+            <path d="M75 310V165h75v-55h58v55h84v-55h58v55h75v145z" fill="url(#stone)" stroke="#f4d58c" stroke-opacity=".5" stroke-width="3"/>
+            <path d="M75 165l37-56 38 56zM150 110l29-66 29 66zM292 110l29-66 29 66zM352 165l38-56 37 56z" fill="url(#roof)" stroke="#f3d58b" stroke-width="2"/>
+            <path d="M112 110V70h8v40M175 44V12h8v32M317 44V12h8v32M385 110V70h8v40" stroke="#e9c36d" stroke-width="4"/>
+            <path d="M215 310v-80q35-62 70 0v80z" fill="url(#dark)" stroke="#eac36e" stroke-width="3"/>
+            <path d="M235 310v-42q15-24 30 0v42" fill="#120f10"/>
+            <g fill="#24180f"><path d="M99 200h22v40H99zM165 145h19v42h-19zM315 145h19v42h-19zM379 200h22v40h-22z"/></g>
+            <g fill="#f7d987"><rect x="105" y="207" width="8" height="19" rx="4"/><rect x="170" y="152" width="8" height="20" rx="4"/><rect x="320" y="152" width="8" height="20" rx="4"/><rect x="386" y="207" width="8" height="19" rx="4"/></g>
+            <path d="M65 310h370l-20 27H85z" fill="#76502a" stroke="#e2b65b" stroke-width="2"/>
+            <path d="M250 13v-24m0 0l28 12-28 11" stroke="#e9bd60" stroke-width="3" fill="none"/>
+          </svg>
+        </div>
+        <div class="float-tag tag-one">🏰 <b>قلمرو تو</b>از همین‌جا شروع می‌شود</div>
+        <div class="float-tag tag-two">⚔️ <b>آماده نبرد</b>ماجراجویی در راه است</div>
+      </div>
+    </section>
+    <div class="stats">
+      <div class="stat"><div class="stat-icon">🏰</div><div><strong>دهکده‌سازی</strong><small>قلمرو مخصوص خودت</small></div></div>
+      <div class="stat"><div class="stat-icon">⚔️</div><div><strong>استراتژی و نبرد</strong><small>قدرت در تصمیم‌های توست</small></div></div>
+      <div class="stat"><div class="stat-icon">👑</div><div><strong>پیشرفت و افتخار</strong><small>برای رسیدن به قله تلاش کن</small></div></div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-head"><div class="section-kicker">EXPLORE THE WORLD</div><h2>ماجراجویی از اینجا آغاز می‌شود</h2><p>قلمرو خودت را بساز، برنامه‌ریزی کن و قدم‌به‌قدم پیشرفت کن.</p></div>
+      <div class="features">
+        <article class="feature"><div class="feature-icon">🏘️</div><h3>ساخت و گسترش دهکده</h3><p>دهکده‌ای منحصربه‌فرد بساز و با گسترش سازه‌ها، قلمرو خودت را قدرتمندتر کن.</p></article>
+        <article class="feature"><div class="feature-icon">🛡️</div><h3>دفاع از قلمرو</h3><p>برای محافظت از دستاوردهایت برنامه‌ریزی کن و یک پایگاه مستحکم شکل بده.</p></article>
+        <article class="feature"><div class="feature-icon">⚔️</div><h3>ارتش و نبردها</h3><p>نیروهای خودت را آماده کن و با انتخاب استراتژی مناسب، در میدان نبرد بدرخش.</p></article>
+        <article class="feature"><div class="feature-icon">💰</div><h3>مدیریت منابع</h3><p>منابع را هوشمندانه مدیریت کن و برای ارتقای بخش‌های مختلف دهکده تصمیم بگیر.</p></article>
+        <article class="feature"><div class="feature-icon">🤝</div><h3>اتحاد و همکاری</h3><p>در کنار بازیکنان دیگر قرار بگیر و برای رسیدن به هدف‌های بزرگ همکاری کن.</p></article>
+        <article class="feature"><div class="feature-icon">🏆</div><h3>رقابت و افتخار</h3><p>با پیشرفت در بازی، مهارتت را نشان بده و برای جایگاه‌های برتر تلاش کن.</p></article>
       </div>
     </div>
-    <div class="ucp-main">
-      <h3>داشبورد</h3>
-      <p class="sub">خلاصه‌ای از وضعیت حساب کاربری تو.</p>
-      <div class="ucp-grid">
-        <div class="ucp-item">
-          <div class="val">۰</div>
-          <div class="lbl">ساعت بازی</div>
-        </div>
-        <div class="ucp-item">
-          <div class="val">۰</div>
-          <div class="lbl">امتیاز</div>
-        </div>
-        <div class="ucp-item">
-          <div class="val">۰</div>
-          <div class="lbl">سطح</div>
-        </div>
-        <div class="ucp-item">
-          <div class="val">۰</div>
-          <div class="lbl">دارایی</div>
-        </div>
-        <div class="ucp-item">
-          <div class="val">۰</div>
-          <div class="lbl">خانه</div>
-        </div>
-        <div class="ucp-item">
-          <div class="val">۰</div>
-          <div class="lbl">ماشین</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ===== ۵. اطلاعات سرور ===== -->
-<section id="server">
-  <div class="section-header">
-    <span class="section-label">اطلاعات سرور</span>
-    <h2 class="section-title">مشخصات سرور</h2>
-    <p class="section-sub">جزئیات فنی سرور ASHVA.</p>
-  </div>
-  <div class="server-info">
-    <div class="info-item">
-      <div class="icon">🔧</div>
-      <div>
-        <div class="lbl">نسخه</div>
-        <div class="val">۰.۰.۰</div>
+  <section class="showcase" id="world">
+    <div class="container showcase-grid">
+      <div class="showcase-visual"><div class="island">🏰</div></div>
+      <div class="showcase-copy">
+        <div class="section-kicker">YOUR KINGDOM AWAITS</div>
+        <h2>هر امپراتوری،<br><span style="color:var(--gold2)">با یک تصمیم شروع می‌شود</span></h2>
+        <p>NANAS WORLD با الهام از بازی‌های استراتژیک دهکده‌سازی معرفی می‌شود. این صفحه فعلاً برای آشنایی با فضای بازی و دنبال‌کردن روند آماده‌سازی آن ساخته شده است؛ جزئیات نهایی با آماده‌شدن نسخه بازی اضافه خواهد شد.</p>
+        <div class="check-list"><span>ساخت قلمرو و ارتقای ساختمان‌ها</span><span>مدیریت منابع و برنامه‌ریزی</span><span>آماده‌سازی نیروها و رقابت‌ها</span></div>
       </div>
     </div>
-    <div class="info-item">
-      <div class="icon">🎮</div>
-      <div>
-        <div class="lbl">حالت</div>
-        <div class="val">ASHVA:RPG</div>
-      </div>
-    </div>
-    <div class="info-item">
-      <div class="icon">🗺️</div>
-      <div>
-        <div class="lbl">نقشه</div>
-        <div class="val">LS-SF-LV</div>
-      </div>
-    </div>
-    <div class="info-item">
-      <div class="icon">🌐</div>
-      <div>
-        <div class="lbl">آدرس سرور</div>
-        <div class="val">۰.۰.۰.۰</div>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ===== فوتر ===== -->
+  <section id="roadmap">
+    <div class="container">
+      <div class="section-head"><div class="section-kicker">DEVELOPMENT JOURNEY</div><h2>مسیر آماده‌سازی NANAS WORLD</h2><p>بخش‌های بازی به‌مرور تکمیل و در همین وب‌سایت معرفی می‌شوند.</p></div>
+      <div class="roadmap">
+        <article class="road-card"><div class="road-number">01</div><h3>معرفی دنیای بازی</h3><p>آشنایی با ایده، فضای کلی و ویژگی‌های اصلی NANAS WORLD.</p><span class="road-status">در حال آماده‌سازی</span></article>
+        <article class="road-card"><div class="road-number">02</div><h3>نمایش امکانات</h3><p>معرفی ساختمان‌ها، منابع، نیروها و سیستم‌های بازی.</p><span class="road-status">در برنامه توسعه</span></article>
+        <article class="road-card"><div class="road-number">03</div><h3>انتشار و دسترسی</h3><p>اطلاع‌رسانی درباره نسخه بازی و روش دسترسی پس از آماده‌شدن.</p><span class="road-status">اطلاعات متعاقباً اعلام می‌شود</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="about">
+    <div class="container"><div class="cta-panel">
+      <div class="section-kicker">WELCOME TO NANAS WORLD</div>
+      <h2>قلمرو تو در انتظار ساخته‌شدن است</h2>
+      <p>بازی هنوز برای اتصال به این وب‌سایت تحویل داده نشده است. به‌محض آماده‌شدن، لینک‌ها و امکانات واقعی این بخش اضافه می‌شوند.</p>
+      <a class="btn" href="#home">بازگشت به بالای صفحه ↑</a>
+    </div></div>
+  </section>
+</main>
+
 <footer>
-  <div class="footer-grid">
-    <div class="footer-col">
-      <h4>ASHVA Gaming</h4>
-      <a href="#">درباره ما</a>
-      <a href="#">قوانین</a>
-      <a href="#">تماس با ما</a>
-    </div>
-    <div class="footer-col">
-      <h4>جامعه</h4>
-      <a href="#">انجمن</a>
-      <a href="#">پرسش و پاسخ</a>
-      <a href="#">اخبار</a>
-    </div>
-    <div class="footer-col">
-      <h4>شبکه‌های اجتماعی</h4>
-      <a href="#">دیسکورد</a>
-      <a href="#">تلگرام</a>
-      <a href="#">اینستاگرام</a>
-    </div>
-    <div class="footer-col">
-      <h4>پشتیبانی</h4>
-      <a href="#">راهنمای نصب</a>
-      <a href="#">سوالات متداول</a>
-      <a href="#">گزارش باگ</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    © ۲۰۲۶ ASHVA Gaming — تمامی حقوق محفوظ است.
+  <div class="container footer-inner">
+    <div class="footer-brand">NANAS <span>WORLD</span></div>
+    <div>© <span id="year"></span> NANAS WORLD — تمامی حقوق محفوظ است.</div>
+    <div>دنیای تو، امپراتوری تو.</div>
   </div>
 </footer>
-
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-  // ===== نمودار ستونی =====
-  const chart = document.getElementById('chart');
-  for(let i = 0; i < 30; i++){
-    const bar = document.createElement('div');
-    bar.className = 'bar';
-    bar.style.height = '4px';
-    bar.title = 'روز ' + (i+1) + ': ۰ بازیکن';
-    chart.appendChild(bar);
-  }
-
-  // ===== انتخاب پلتفرم =====
-  document.querySelectorAll('.platform').forEach(p => {
-    p.onclick = () => {
-      document.querySelectorAll('.platform').forEach(x => x.classList.remove('selected'));
-      p.classList.add('selected');
-    };
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', navLinks.classList.contains('open'));
   });
-
-  // ===== منوی پنل کاربری =====
-  document.querySelectorAll('.ucp-menu a').forEach(a => {
-    a.onclick = () => {
-      document.querySelectorAll('.ucp-menu a').forEach(x => x.classList.remove('active'));
-      a.classList.add('active');
-    };
-  });
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+  document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>
-  </html>
+</html
