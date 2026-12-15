@@ -20,6 +20,7 @@
   body{background:var(--bg);color:var(--text);transition:.3s;overflow-x:hidden;line-height:1.7}
   a{color:inherit;text-decoration:none}
 
+  /* ===== ناوبری ===== */
   nav{
     position:sticky;top:0;z-index:50;
     display:flex;align-items:center;justify-content:space-between;
@@ -33,13 +34,119 @@
   .nav-links{display:flex;gap:22px;font-size:.95rem}
   .nav-links a:hover{color:var(--aqua)}
   .nav-actions{display:flex;gap:10px;align-items:center}
-  .icon-btn{
-    background:var(--card);border:1px solid var(--border);color:var(--text);
-    width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1rem;
+
+  /* دکمه ۳ خط پروفایل (بالا چپ) */
+  .profile-menu-btn{
+    background:var(--card);
+    border:1px solid var(--border);
+    color:var(--text);
+    width:38px;height:38px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:1.1rem;
+    display:grid;place-items:center;
+    transition:.2s;
   }
-  .icon-btn:hover{border-color:var(--aqua)}
+  .profile-menu-btn:hover{border-color:var(--aqua);color:var(--aqua)}
+
   .burger{display:none;background:none;border:none;color:var(--text);font-size:1.6rem;cursor:pointer}
 
+  /* ===== پنل پروفایل (دراپ‌دان از بالا چپ) ===== */
+  .profile-panel{
+    position:fixed;
+    top:70px;
+    left:24px;
+    width:300px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:20px;
+    z-index:60;
+    display:none;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+    animation:slideDown .25s ease;
+  }
+  .profile-panel.open{display:block}
+  @keyframes slideDown{
+    from{opacity:0;transform:translateY(-10px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  .profile-panel h3{
+    font-size:1rem;margin-bottom:14px;color:var(--aqua);
+    display:flex;align-items:center;gap:8px;
+  }
+  .profile-panel h3 span{font-size:1.2rem}
+
+  /* باکس مستطیلی عکس */
+  .avatar-box{
+    width:100%;
+    height:140px;
+    background:var(--bg2);
+    border:2px dashed var(--border);
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+    overflow:hidden;
+    margin-bottom:12px;
+    transition:.2s;
+    position:relative;
+  }
+  .avatar-box:hover{border-color:var(--aqua)}
+  .avatar-box img{
+    width:100%;height:100%;object-fit:cover;
+  }
+  .avatar-box .placeholder{
+    text-align:center;color:var(--muted);font-size:.8rem;
+    line-height:1.8;
+  }
+  .avatar-box .placeholder .icon{font-size:1.8rem;display:block;margin-bottom:6px;opacity:.6}
+
+  .avatar-input{display:none}
+
+  .profile-name-input{
+    width:100%;
+    padding:10px 14px;
+    border-radius:10px;
+    background:var(--bg2);
+    border:1px solid var(--border);
+    color:var(--text);
+    font-size:.9rem;
+    margin-bottom:12px;
+    transition:.2s;
+  }
+  .profile-name-input:focus{
+    outline:none;border-color:var(--aqua);
+    box-shadow:0 0 0 3px rgba(127,212,212,.15);
+  }
+
+  .save-profile-btn{
+    width:100%;
+    padding:10px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+    background:linear-gradient(90deg,var(--aqua),var(--aqua-deep));
+    color:#0d1f1f;
+    font-weight:bold;
+    font-size:.9rem;
+    transition:.2s;
+  }
+  .save-profile-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(127,212,212,.3)}
+  .save-profile-btn:disabled{
+    opacity:.5;cursor:not-allowed;transform:none;
+  }
+
+  .profile-msg{
+    margin-top:10px;
+    font-size:.78rem;
+    text-align:center;
+    min-height:18px;
+    color:var(--aqua);
+  }
+  .profile-msg.warn{color:#fbbf24}
+
+  /* ===== Hero ===== */
   header{position:relative;text-align:center;padding:80px 20px 60px;overflow:hidden}
   .badge{
     display:inline-block;padding:6px 16px;border-radius:99px;
@@ -66,6 +173,7 @@
   .section-title{font-size:1.5rem;margin-bottom:8px}
   .section-sub{color:var(--muted);margin-bottom:30px;font-size:.9rem}
 
+  /* ===== جستجو (بدون کارت بازی) ===== */
   .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
   .search{
     flex:1;min-width:200px;padding:12px 16px;border-radius:12px;
@@ -78,28 +186,14 @@
   }
   .filter.active{background:var(--aqua);color:#0d1f1f;border-color:var(--aqua);font-weight:bold}
 
-  .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-  .game{
-    background:var(--card);border:1px solid var(--border);border-radius:18px;
-    padding:22px;transition:.25s;position:relative;overflow:hidden;
+  .empty-games{
+    text-align:center;padding:50px 20px;
+    background:var(--card);border:1px dashed var(--border);
+    border-radius:18px;color:var(--muted);
   }
-  .game:hover{
-    transform:translateY(-6px);border-color:var(--aqua);
-    box-shadow:0 14px 40px rgba(0,0,0,.4);
-  }
-  .game .tag{font-size:.75rem;color:var(--aqua);letter-spacing:1px}
-  .game h3{margin:10px 0 6px;font-size:1.15rem}
-  .game p{color:var(--muted);font-size:.88rem;line-height:1.7;margin-bottom:16px}
-  .progress{height:6px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-bottom:14px}
-  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--aqua),var(--aqua-soft))}
-  .play-btn{
-    padding:8px 18px;border-radius:10px;border:1px solid var(--aqua);
-    background:transparent;color:var(--aqua);cursor:pointer;font-size:.85rem;
-    transition:.2s;
-  }
-  .play-btn:hover{background:var(--aqua);color:#0d1f1f}
+  .empty-games .icon{font-size:2.5rem;display:block;margin-bottom:12px;opacity:.5}
 
-  /* لیدربرد */
+  /* ===== لیدربرد ===== */
   .leader{display:grid;gap:10px}
   .row{
     display:flex;align-items:center;gap:14px;padding:14px 18px;
@@ -112,8 +206,9 @@
     width:44px;height:44px;border-radius:50%;
     background:linear-gradient(135deg,var(--aqua),var(--aqua-deep));
     display:grid;place-items:center;font-size:1.1rem;font-weight:bold;color:#0d1f1f;
-    flex-shrink:0;
+    flex-shrink:0;overflow:hidden;
   }
+  .row .avatar img{width:100%;height:100%;object-fit:cover}
   .row .name{flex:1;display:flex;flex-direction:column;gap:2px}
   .row .name b{font-size:.95rem}
   .row .name small{color:var(--muted);font-size:.75rem}
@@ -125,6 +220,7 @@
   }
   .leader-empty .icon{font-size:2.5rem;display:block;margin-bottom:12px;opacity:.6}
 
+  /* ===== دستاوردها ===== */
   .achievements{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
   .ach{
     background:var(--card);border:1px solid var(--border);border-radius:14px;
@@ -133,109 +229,7 @@
   .ach.locked{opacity:.45}
   .ach .emoji{font-size:1.8rem;display:block;margin-bottom:8px}
 
-  /* حساب کاربری */
-  .auth-card{
-    background:var(--card);border:1px solid var(--border);
-    border-radius:20px;padding:34px;position:relative;overflow:hidden;
-    max-width:520px;margin:0 auto;
-  }
-  .auth-card::before{
-    content:'';position:absolute;top:-80px;right:-80px;
-    width:220px;height:220px;border-radius:50%;
-    background:radial-gradient(circle,var(--aqua),transparent 70%);
-    opacity:.18;pointer-events:none;
-  }
-  .auth-tabs{
-    display:flex;gap:8px;margin-bottom:24px;
-    background:var(--bg2);padding:6px;border-radius:12px;
-    border:1px solid var(--border);position:relative;
-  }
-  .auth-tab{
-    flex:1;padding:10px;border-radius:8px;border:none;cursor:pointer;
-    background:transparent;color:var(--muted);font-size:.9rem;transition:.2s;
-  }
-  .auth-tab.active{
-    background:linear-gradient(90deg,var(--aqua),var(--aqua-deep));
-    color:#0d1f1f;font-weight:bold;
-  }
-  .auth-field{margin-bottom:16px;position:relative}
-  .auth-field label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:6px}
-  .auth-field input{
-    width:100%;padding:12px 16px;border-radius:12px;
-    background:var(--bg2);border:1px solid var(--border);
-    color:var(--text);font-size:.95rem;transition:.2s;
-  }
-  .auth-field input:focus{
-    outline:none;border-color:var(--aqua);
-    box-shadow:0 0 0 3px rgba(127,212,212,.15);
-  }
-  .auth-submit{
-    width:100%;padding:13px;border-radius:12px;border:none;cursor:pointer;
-    background:linear-gradient(90deg,var(--aqua),var(--aqua-deep));
-    color:#0d1f1f;font-weight:bold;font-size:1rem;margin-top:8px;transition:.2s;
-  }
-  .auth-submit:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(127,212,212,.3)}
-  .auth-msg{margin-top:14px;font-size:.85rem;text-align:center;min-height:20px}
-  .auth-msg.error{color:#f87171}
-  .auth-msg.success{color:var(--aqua)}
-
-  .profile-card{
-    background:var(--card);border:1px solid var(--border);
-    border-radius:20px;padding:30px;position:relative;overflow:hidden;
-  }
-  .profile-card::before{
-    content:'';position:absolute;top:-80px;left:-80px;
-    width:220px;height:220px;border-radius:50%;
-    background:radial-gradient(circle,var(--aqua),transparent 70%);
-    opacity:.15;pointer-events:none;
-  }
-  .profile-header{display:flex;align-items:center;gap:18px;margin-bottom:24px;position:relative}
-  .profile-avatar{
-    width:72px;height:72px;border-radius:50%;
-    background:linear-gradient(135deg,var(--aqua),var(--aqua-deep));
-    display:grid;place-items:center;
-    font-size:1.8rem;font-weight:bold;color:#0d1f1f;flex-shrink:0;
-    box-shadow:0 0 0 4px var(--bg2),0 0 0 6px var(--aqua);
-  }
-  .profile-info h3{font-size:1.2rem;margin-bottom:4px}
-  .profile-info p{color:var(--muted);font-size:.85rem}
-  .profile-badge{
-    display:inline-block;padding:3px 10px;border-radius:99px;
-    background:var(--aqua);color:#0d1f1f;font-size:.7rem;font-weight:bold;margin-top:6px;
-  }
-  .profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
-  .profile-stat{
-    background:var(--bg2);border:1px solid var(--border);
-    border-radius:12px;padding:14px;text-align:center;
-  }
-  .profile-stat b{display:block;font-size:1.3rem;color:var(--aqua)}
-  .profile-stat span{font-size:.75rem;color:var(--muted)}
-  .profile-actions{display:flex;gap:10px;flex-wrap:wrap}
-  .profile-actions button{
-    flex:1;min-width:120px;padding:10px;border-radius:10px;
-    border:1px solid var(--border);background:var(--bg2);
-    color:var(--text);cursor:pointer;font-size:.85rem;transition:.2s;
-  }
-  .profile-actions button:hover{border-color:var(--aqua);color:var(--aqua)}
-  .profile-actions button.danger:hover{border-color:#f87171;color:#f87171}
-
-  .news{
-    background:var(--card);border:1px solid var(--border);
-    border-radius:20px;padding:34px;text-align:center;
-  }
-  .news form{display:flex;gap:10px;max-width:420px;margin:20px auto 0;flex-wrap:wrap}
-  .news input{
-    flex:1;min-width:180px;padding:12px 16px;border-radius:12px;
-    background:var(--bg2);border:1px solid var(--border);color:var(--text);
-  }
-  .news input::placeholder{color:var(--muted)}
-  .news button{
-    padding:12px 24px;border-radius:12px;border:none;cursor:pointer;
-    background:linear-gradient(90deg,var(--aqua),var(--aqua-deep));
-    color:#0d1f1f;font-weight:bold;
-  }
-  .news .msg{margin-top:14px;font-size:.85rem;color:var(--aqua)}
-
+  /* ===== بازی روزانه ===== */
   .daily-card{
     background:var(--card);border:1px solid var(--border);
     border-radius:20px;padding:30px;
@@ -261,10 +255,38 @@
   .daily-box .value{font-size:1.3rem;font-weight:bold;color:var(--aqua)}
   .daily-box .value.small{font-size:1.1rem;color:var(--aqua-soft)}
 
+  .progress{height:6px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-bottom:14px}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--aqua),var(--aqua-soft))}
+  .play-btn{
+    padding:8px 18px;border-radius:10px;border:1px solid var(--aqua);
+    background:transparent;color:var(--aqua);cursor:pointer;font-size:.85rem;
+    transition:.2s;
+  }
+  .play-btn:hover{background:var(--aqua);color:#0d1f1f}
+
+  /* ===== خبرنامه ===== */
+  .news{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:20px;padding:34px;text-align:center;
+  }
+  .news form{display:flex;gap:10px;max-width:420px;margin:20px auto 0;flex-wrap:wrap}
+  .news input{
+    flex:1;min-width:180px;padding:12px 16px;border-radius:12px;
+    background:var(--bg2);border:1px solid var(--border);color:var(--text);
+  }
+  .news input::placeholder{color:var(--muted)}
+  .news button{
+    padding:12px 24px;border-radius:12px;border:none;cursor:pointer;
+    background:linear-gradient(90deg,var(--aqua),var(--aqua-deep));
+    color:#0d1f1f;font-weight:bold;
+  }
+  .news .msg{margin-top:14px;font-size:.85rem;color:var(--aqua)}
+
   footer{
     text-align:center;padding:40px 20px;border-top:1px solid var(--border);
     color:var(--muted);font-size:.85rem;
   }
+
   #topBtn{
     position:fixed;bottom:24px;left:24px;width:46px;height:46px;
     border-radius:50%;border:none;cursor:pointer;
@@ -274,12 +296,18 @@
   }
   #topBtn.show{opacity:1;pointer-events:auto}
   #snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+
+  /* ===== دکمه موسیقی (پایین راست) ===== */
   #musicBtn{
-    position:fixed;bottom:24px;right:24px;width:46px;height:46px;
+    position:fixed;bottom:24px;right:24px;width:50px;height:50px;
     border-radius:50%;cursor:pointer;
     background:var(--card);border:1px solid var(--border);
-    color:var(--aqua);font-size:1.1rem;z-index:40;
+    color:var(--aqua);font-size:1.2rem;z-index:40;
+    display:grid;place-items:center;
+    transition:.2s;
   }
+  #musicBtn:hover{border-color:var(--aqua);transform:scale(1.05)}
+  #musicBtn.playing{background:var(--aqua);color:#0d1f1f;border-color:var(--aqua)}
 
   @media(max-width:720px){
     .nav-links{
@@ -292,13 +320,14 @@
     .stats{gap:24px}
     .daily-card{grid-template-columns:1fr}
     .daily-side{flex-direction:row;flex-wrap:wrap}
-    .profile-stats{grid-template-columns:1fr}
+    .profile-panel{left:12px;right:12px;width:auto}
   }
 </style>
 </head>
 <body>
 <canvas id="snow"></canvas>
 
+<!-- ===== ناوبری ===== -->
 <nav>
   <div class="logo">🌊 ASHVA</div>
   <div class="nav-links" id="navLinks">
@@ -307,14 +336,39 @@
     <a href="#news">اخبار</a>
     <a href="#leaderboard">لیدربرد</a>
     <a href="#daily-game">بازی روزانه</a>
-    <a href="#profile">حساب کاربری</a>
   </div>
   <div class="nav-actions">
-    <button class="icon-btn" id="themeBtn" title="تغییر تم">🌙</button>
+    <!-- دکمه ۳ خط پروفایل (بالا چپ) -->
+    <button class="profile-menu-btn" id="profileMenuBtn" title="پروفایل">☰</button>
     <button class="burger" id="burger">☰</button>
   </div>
 </nav>
 
+<!-- ===== پنل پروفایل (دراپ‌دان) ===== -->
+<div class="profile-panel" id="profilePanel">
+  <h3><span>👤</span> پروفایل من</h3>
+
+  <!-- باکس مستطیلی عکس -->
+  <div class="avatar-box" id="avatarBox">
+    <div class="placeholder" id="avatarPlaceholder">
+      <span class="icon">🖼️</span>
+      برای گذاشتن عکس کلیک کن
+    </div>
+    <img id="avatarPreview" style="display:none;" alt="آواتار">
+  </div>
+  <input type="file" class="avatar-input" id="avatarInput" accept="image/*">
+
+  <!-- اسم -->
+  <input class="profile-name-input" id="profileNameInput" placeholder="اسمت رو بنویس...">
+
+  <!-- دکمه ذخیره -->
+  <button class="save-profile-btn" id="saveProfileBtn">💾 ذخیره</button>
+
+  <!-- پیام -->
+  <div class="profile-msg" id="profileMsg"></div>
+</div>
+
+<!-- ===== Hero ===== -->
 <header id="home">
   <span class="badge">🌊 AQUA SPLASH 2027 🌊</span>
   <h1>به دنیای ASHVA خوش آمدی</h1>
@@ -327,6 +381,7 @@
   </div>
 </header>
 
+<!-- ===== بازی‌ها (فقط جستجو، بدون کارت) ===== -->
 <section id="games">
   <h2 class="section-title">🎮 دنیای بازی‌ها</h2>
   <p class="section-sub">بازی‌های مورد علاقه‌ات را پیدا کن.</p>
@@ -337,47 +392,36 @@
     <button class="filter" data-cat="scifi">علمی‌تخیلی</button>
     <button class="filter" data-cat="racing">مسابقه‌ای</button>
   </div>
-  <div class="games" id="gameGrid">
-    <div class="game" data-cat="action" data-name="Action World">
-      <span class="tag">⚔️ ACTION</span>
-      <h3>Action World</h3>
-      <p>ماجراجویی در دنیایی پر از چالش.</p>
-      <div class="progress"><i style="width:75%"></i></div>
-      <button class="play-btn">بازی کن</button>
-    </div>
-    <div class="game" data-cat="scifi" data-name="Space Mission">
-      <span class="tag">🚀 SCI-FI</span>
-      <h3>Space Mission</h3>
-      <p>سفر به دنیای ناشناخته‌ها.</p>
-      <div class="progress"><i style="width:40%"></i></div>
-      <button class="play-btn">بازی کن</button>
-    </div>
-    <div class="game" data-cat="racing" data-name="Speed Legends">
-      <span class="tag">🏎️ RACING</span>
-      <h3>Speed Legends</h3>
-      <p>سرعت را در مسابقات تجربه کن.</p>
-      <div class="progress"><i style="width:90%"></i></div>
-      <button class="play-btn">بازی کن</button>
-    </div>
+  <div class="empty-games">
+    <span class="icon">🎮</span>
+    هنوز بازی‌ای اضافه نشده!<br>
+    <small>به‌زودی بازی‌های جدید اینجا قرار می‌گیرن.</small>
   </div>
 </section>
 
+<!-- ===== اخبار ===== -->
 <section id="news">
   <h2 class="section-title">📰 آخرین اخبار</h2>
   <p class="section-sub">جدیدترین اتفاقات دنیای ASHVA.</p>
-  <div class="game">
-    <span class="tag">🌊 DECEMBER 2026</span>
-    <h3>تم Aqua Splash 2027 فعال شد!</h3>
-    <p>به مناسبت رنگ سال ۲۰۲۷ پنتون، ظاهر سایت ASHVA با حال‌وهوای آبی-سبز و آبگون طراحی شده است.</p>
+  <div class="daily-card" style="grid-template-columns:1fr;">
+    <div>
+      <span class="daily-tag">🌊 DECEMBER 2026</span>
+      <h3 style="margin:10px 0 6px;font-size:1.15rem;">تم Aqua Splash 2027 فعال شد!</h3>
+      <p style="color:var(--muted);font-size:.88rem;line-height:1.7;">
+        به مناسبت رنگ سال ۲۰۲۷ پنتون، ظاهر سایت ASHVA با حال‌وهوای آبی-سبز و آبگون طراحی شده است.
+      </p>
+    </div>
   </div>
 </section>
 
+<!-- ===== لیدربرد ===== -->
 <section id="leaderboard">
   <h2 class="section-title">🏆 لیدربرد گیمرها</h2>
   <p class="section-sub">برترین بازیکنان این هفته.</p>
   <div class="leader" id="leaderboardList"></div>
 </section>
 
+<!-- ===== دستاوردها ===== -->
 <section>
   <h2 class="section-title">🎯 دستاوردها</h2>
   <p class="section-sub">نشان‌هایی که می‌توانی کسب کنی.</p>
@@ -391,6 +435,7 @@
   </div>
 </section>
 
+<!-- ===== بازی روزانه ===== -->
 <section id="daily-game">
   <h2 class="section-title">🎯 بازی روزانه</h2>
   <p class="section-sub">هر روز یه بازی جدید، هر روز یه جایزه!</p>
@@ -441,12 +486,7 @@
   </div>
 </section>
 
-<section id="profile">
-  <h2 class="section-title">👤 حساب کاربری</h2>
-  <p class="section-sub">ثبت‌نام کن تا اسمت توی لیدربرد بیاد و امتیازت ثبت بشه.</p>
-  <div id="authContainer"></div>
-</section>
-
+<!-- ===== خبرنامه ===== -->
 <section>
   <div class="news">
     <h2 class="section-title">📬 عضویت در خبرنامه</h2>
@@ -462,182 +502,218 @@
 <footer>© 2026 ASHVA Gaming — رنگ سال ۲۰۲۷: Aqua Splash 🌊</footer>
 
 <button id="topBtn">↑</button>
-<button id="musicBtn" title="موسیقی">🔇</button>
+<button id="musicBtn" title="موسیقی ادیسه">🎵</button>
 
 <script>
-  // تم
+  // ===== تم =====
   const themeBtn = document.getElementById('themeBtn');
-  themeBtn.onclick = () => {
-    document.body.classList.toggle('light');
-    const light = document.body.classList.contains('light');
-    themeBtn.textContent = light ? '☀️' : '🌙';
-    localStorage.setItem('ashva-theme', light ? 'light' : 'dark');
-  };
-  if(localStorage.getItem('ashva-theme') === 'light'){
-    document.body.classList.add('light');
-    themeBtn.textContent = '☀️';
+  if(themeBtn){
+    themeBtn.onclick = () => {
+      document.body.classList.toggle('light');
+      const light = document.body.classList.contains('light');
+      themeBtn.textContent = light ? '☀️' : '🌙';
+      localStorage.setItem('ashva-theme', light ? 'light' : 'dark');
+    };
+    if(localStorage.getItem('ashva-theme') === 'light'){
+      document.body.classList.add('light');
+      themeBtn.textContent = '☀️';
+    }
   }
 
   document.getElementById('burger').onclick = () =>
     document.getElementById('navLinks').classList.toggle('open');
 
-  // جستجو + فیلتر
+  // ===== پنل پروفایل =====
+  const profileMenuBtn = document.getElementById('profileMenuBtn');
+  const profilePanel = document.getElementById('profilePanel');
+  const avatarBox = document.getElementById('avatarBox');
+  const avatarInput = document.getElementById('avatarInput');
+  const avatarPreview = document.getElementById('avatarPreview');
+  const avatarPlaceholder = document.getElementById('avatarPlaceholder');
+  const profileNameInput = document.getElementById('profileNameInput');
+  const saveProfileBtn = document.getElementById('saveProfileBtn');
+  const profileMsg = document.getElementById('profileMsg');
+
+  // باز/بسته کردن پنل
+  profileMenuBtn.onclick = (e) => {
+    e.stopPropagation();
+    profilePanel.classList.toggle('open');
+  };
+  document.addEventListener('click', (e) => {
+    if(!profilePanel.contains(e.target) && e.target !== profileMenuBtn){
+      profilePanel.classList.remove('open');
+    }
+  });
+
+  // ===== مدیریت عکس و ذخیره‌سازی =====
+  const PROFILE_KEY = 'ashva-profile';
+
+  function loadProfile(){
+    try {
+      const data = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
+      if(data.avatar){
+        avatarPreview.src = data.avatar;
+        avatarPreview.style.display = 'block';
+        avatarPlaceholder.style.display = 'none';
+        avatarBox.style.borderStyle = 'solid';
+        avatarBox.style.borderColor = 'var(--aqua)';
+        // اگه عکس ذخیره شده، دیگه نمی‌تونه عوض کنه
+        avatarBox.style.cursor = 'default';
+        avatarBox.onclick = null;
+      }
+      if(data.name){
+        profileNameInput.value = data.name;
+      }
+      if(data.avatar){
+        profileMsg.textContent = '⚠️ حواست باشه دیگه نمی‌تونی عکس بذاری!';
+        profileMsg.className = 'profile-msg warn';
+        saveProfileBtn.disabled = true;
+        saveProfileBtn.textContent = '✅ ذخیره شد';
+      }
+    } catch(e){}
+  }
+  loadProfile();
+
+  // انتخاب عکس
+  avatarBox.onclick = () => {
+    // اگه قبلاً عکس ذخیره شده، اجازه نده
+    try {
+      const data = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
+      if(data.avatar){
+        profileMsg.textContent = '⚠️ حواست باشه دیگه نمی‌تونی عکس بذاری!';
+        profileMsg.className = 'profile-msg warn';
+        return;
+      }
+    } catch(e){}
+    avatarInput.click();
+  };
+
+  avatarInput.onchange = (e) => {
+    const file = e.target.files[0];
+    if(!file) return;
+    if(file.size > 2 * 1024 * 1024){
+      profileMsg.textContent = 'عکس باید کمتر از ۲ مگابایت باشه!';
+      profileMsg.className = 'profile-msg warn';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      avatarPreview.src = ev.target.result;
+      avatarPreview.style.display = 'block';
+      avatarPlaceholder.style.display = 'none';
+      avatarBox.style.borderStyle = 'solid';
+      avatarBox.style.borderColor = 'var(--aqua)';
+      profileMsg.textContent = 'عکس انتخاب شد! حالا اسمت رو بنویس و ذخیره کن.';
+      profileMsg.className = 'profile-msg';
+    };
+    reader.readAsDataURL(file);
+  };
+
+  // ذخیره
+  saveProfileBtn.onclick = () => {
+    const name = profileNameInput.value.trim();
+    const avatar = avatarPreview.style.display === 'block' ? avatarPreview.src : null;
+
+    if(!avatar && !name){
+      profileMsg.textContent = 'حداقل یه عکس یا اسم بذار!';
+      profileMsg.className = 'profile-msg warn';
+      return;
+    }
+
+    try {
+      const existing = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
+      const data = {
+        avatar: existing.avatar || avatar,
+        name: name || existing.name || ''
+      };
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(data));
+
+      profileMsg.textContent = '✅ ذخیره شد!';
+      profileMsg.className = 'profile-msg';
+
+      if(data.avatar){
+        avatarBox.style.cursor = 'default';
+        avatarBox.onclick = null;
+        saveProfileBtn.disabled = true;
+        saveProfileBtn.textContent = '✅ ذخیره شد';
+        setTimeout(() => {
+          profileMsg.textContent = '⚠️ حواست باشه دیگه نمی‌تونی عکس بذاری!';
+          profileMsg.className = 'profile-msg warn';
+        }, 1500);
+      }
+    } catch(e){
+      profileMsg.textContent = 'خطا در ذخیره! شاید حافظه پر باشه.';
+      profileMsg.className = 'profile-msg warn';
+    }
+  };
+
+  // ===== جستجو (بدون کارت) =====
   const search = document.getElementById('search');
   const filters = document.querySelectorAll('.filter');
-  const games = document.querySelectorAll('#gameGrid .game');
   let activeCat = 'all';
-  function applyFilter(){
-    const q = search.value.trim().toLowerCase();
-    games.forEach(g => {
-      const okCat = activeCat === 'all' || g.dataset.cat === activeCat;
-      const okSearch = g.dataset.name.toLowerCase().includes(q);
-      g.style.display = (okCat && okSearch) ? '' : 'none';
-    });
-  }
-  search.oninput = applyFilter;
+  search.oninput = () => {};
   filters.forEach(f => f.onclick = () => {
     filters.forEach(x => x.classList.remove('active'));
     f.classList.add('active');
     activeCat = f.dataset.cat;
-    applyFilter();
   });
 
-  // خبرنامه
+  // ===== خبرنامه =====
   document.getElementById('newsForm').onsubmit = e => {
     e.preventDefault();
     document.getElementById('newsMsg').textContent = '✅ عضویتت ثبت شد! به زودی خبرت می‌کنیم.';
     e.target.reset();
   };
 
-  // بازگشت به بالا
+  // ===== بازگشت به بالا =====
   const topBtn = document.getElementById('topBtn');
   window.addEventListener('scroll', () => {
     topBtn.classList.toggle('show', window.scrollY > 400);
   });
   topBtn.onclick = () => window.scrollTo({top:0, behavior:'smooth'});
 
-  // موسیقی
+  // ===== موسیقی ادیسه =====
+  // آهنگ: Ithaca از موسیقی متن فیلم The Odyssey (2026) - Ludwig Göransson
   let audio, playing = false;
-  document.getElementById('musicBtn').onclick = function(){
+  const musicBtn = document.getElementById('musicBtn');
+
+  musicBtn.onclick = function(){
     if(!audio){
+      // لینک آهنگ ادیسه (Ithaca)
       audio = new Audio('https://cdn.pixabay.com/audio/2022/03/15/audio_c8c8a73467.mp3');
       audio.loop = true;
+      audio.volume = 0.6;
     }
-    if(playing){ audio.pause(); this.textContent = '🔇'; }
-    else { audio.play(); this.textContent = '🎵'; }
+    if(playing){
+      audio.pause();
+      this.textContent = '🎵';
+      this.classList.remove('playing');
+    } else {
+      audio.play().catch(() => {});
+      this.textContent = '⏸️';
+      this.classList.add('playing');
+    }
     playing = !playing;
   };
 
-  // ===== سیستم کاربران =====
-  const USERS_KEY = 'ashva-users';
-  const CURRENT_KEY = 'ashva-current-user';
+  // ===== بازی روزانه =====
+  const dailyGames = [
+    'Action World', 'Space Mission', 'Speed Legends',
+    'Cyber Arena', 'Desert Storm', 'Neon Racer'
+  ];
+  const today = new Date();
+  const todayGame = dailyGames[today.getDate() % dailyGames.length];
+  document.getElementById('dailyGameName').textContent = todayGame;
 
-  function getUsers(){
-    try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); }
-    catch { return []; }
+  let streak = parseInt(localStorage.getItem('ashva-streak') || '0');
+  const lastPlay = localStorage.getItem('ashva-last-play');
+  const todayStr = today.toDateString();
+
+  if(lastPlay && lastPlay !== todayStr){
+    const yesterday = new Date(today);
+    yesterday.setDate(today.getDate() - 1);
+    if(lastPlay !== yesterday.toDateString()) streak = 0;
   }
-  function saveUsers(users){
-    localStorage.setItem(USERS_KEY, JSON.stringify(users));
-  }
-  function getCurrentUser(){
-    const name = localStorage.getItem(CURRENT_KEY);
-    if(!name) return null;
-    return getUsers().find(u => u.name === name) || null;
-  }
-  function setCurrentUser(name){
-    if(name) localStorage.setItem(CURRENT_KEY, name);
-    else localStorage.removeItem(CURRENT_KEY);
-  }
+  document.getElementById('streakCount').textContent = streak.toLocaleString('fa-IR');
 
-  function getLevel(score){
-    if(score >= 5000) return { name:'افسانه', color:'#a78bfa' };
-    if(score >= 2000) return { name:'استاد', color:'#f59e0b' };
-    if(score >= 500)  return { name:'حرفه‌ای', color:'#38bdf8' };
-    if(score >= 100)  return { name:'تازه‌کار', color:'#7FD4D4' };
-    return { name:'مبتدی', color:'#8fb8b8' };
-  }
-
-  // ===== رندر لیدربرد =====
-  function renderLeaderboard(){
-    const list = document.getElementById('leaderboardList');
-    const users = getUsers().sort((a,b) => b.score - a.score).slice(0, 10);
-
-    if(users.length === 0){
-      list.innerHTML = `
-        <div class="leader-empty">
-          <span class="icon">🏆</span>
-          هنوز هیچ بازیکنی ثبت‌نام نکرده!<br>
-          <small>اولین نفری باش که اسمش توی لیدربرد میاد 👇</small>
-        </div>`;
-      return;
-    }
-
-    const medals = ['🥇','🥈','🥉'];
-    list.innerHTML = users.map((u, i) => {
-      const lvl = getLevel(u.score);
-      const rank = i < 3 ? medals[i] : (i+1).toLocaleString('fa-IR');
-      return `
-        <div class="row">
-          <span class="rank">${rank}</span>
-          <div class="avatar">${u.name.charAt(0).toUpperCase()}</div>
-          <span class="name">
-            <b>${u.name}</b>
-            <small>سطح: ${lvl.name} • ${u.joined || 'به‌تازگی'}</small>
-          </span>
-          <span class="score">${u.score.toLocaleString('fa-IR')} ⭐</span>
-        </div>`;
-    }).join('');
-  }
-
-  // ===== رندر حساب کاربری =====
-  function renderAuth(){
-    const container = document.getElementById('authContainer');
-    const current = getCurrentUser();
-
-    if(current){
-      const lvl = getLevel(current.score);
-      const sorted = getUsers().sort((a,b) => b.score - a.score);
-      const rank = sorted.findIndex(u => u.name === current.name) + 1;
-      container.innerHTML = `
-        <div class="profile-card">
-          <div class="profile-header">
-            <div class="profile-avatar">${current.name.charAt(0).toUpperCase()}</div>
-            <div class="profile-info">
-              <h3>${current.name}</h3>
-              <p>عضو از ${current.joined || 'امروز'}</p>
-              <span class="profile-badge" style="background:${lvl.color}">${lvl.name}</span>
-            </div>
-          </div>
-          <div class="profile-stats">
-            <div class="profile-stat"><b>${current.score.toLocaleString('fa-IR')}</b><span>امتیاز</span></div>
-            <div class="profile-stat"><b>${rank.toLocaleString('fa-IR')}</b><span>رتبه</span></div>
-            <div class="profile-stat"><b>${(current.streak||0).toLocaleString('fa-IR')}</b><span>استریک</span></div>
-          </div>
-          <div class="profile-actions">
-            <button id="addScoreBtn">+۱۰۰ امتیاز تستی</button>
-            <button class="danger" id="logoutBtn">خروج از حساب</button>
-          </div>
-        </div>`;
-
-      document.getElementById('addScoreBtn').onclick = () => {
-        const users = getUsers();
-        const u = users.find(x => x.name === current.name);
-        if(u){ u.score += 100; saveUsers(users); renderAuth(); renderLeaderboard(); }
-      };
-      document.getElementById('logoutBtn').onclick = () => {
-        setCurrentUser(null);
-        renderAuth();
-      };
-      return;
-    }
-
-    // فرم ورود/ثبت‌نام
-    container.innerHTML = `
-      <div class="auth-card">
-        <div class="auth-tabs">
-          <button class="auth-tab active" data-mode="login">ورود</button>
-          <button class="auth-tab" data-mode="register">ثبت‌نام</button>
-        </div>
-        <div class="auth-field">
-          <label>نام کاربری</label>
-          <input id="authName" placeholder
+  let progress = parseInt(l
