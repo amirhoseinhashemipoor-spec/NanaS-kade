@@ -3,40 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASHVA Gaming - نسخه جدید</title>
+<title>ASHVA Gaming | دنیای بازی</title>
 <style>
   :root{
-    --bg:#0a0f1c; --bg2:#111827; --card:#151d2e;
-    --accent:#38bdf8; --accent2:#a78bfa;
-    --text:#e5e7eb; --muted:#94a3b8; --border:#1f2a3f;
+    /* ===== رنگ سال ۲۰۲۷: PANTONE 14-4812 Aqua Splash ===== */
+    --aqua: #7FD4D4;          /* Aqua Splash اصلی */
+    --aqua-deep: #4BA8A8;     /* نسخه تیره‌تر برای متن/دکمه */
+    --aqua-soft: #B8E6E6;     /* نسخه روشن‌تر */
+
+    --bg: #0d1f1f;            /* پس‌زمینه اصلی (تیره با ته‌رنگ آبی-سبز) */
+    --bg2: #142b2b;           /* پس‌زمینه کارت‌ها */
+    --card: #1a3535;          /* کارت */
+    --text: #e8f4f4;          /* متن اصلی */
+    --muted: #8fb8b8;         /* متن کم‌رنگ */
+    --border: #2a4a4a;        /* حاشیه */
   }
-  body.light{
-    --bg:#f1f5f9; --bg2:#ffffff; --card:#ffffff;
-    --accent:#0ea5e9; --accent2:#7c3aed;
-    --text:#0f172a; --muted:#475569; --border:#e2e8f0;
-  }
+
   *{box-sizing:border-box;margin:0;padding:0;font-family:Tahoma,'Segoe UI',sans-serif}
-  body{background:var(--bg);color:var(--text);transition:.3s;overflow-x:hidden}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    transition:.3s;
+    overflow-x:hidden;
+    line-height:1.7;
+  }
   a{color:inherit;text-decoration:none}
 
-  /* ===== ۱. نوار ناوبری شیشه‌ای ===== */
+  /* ===== ناوبری ===== */
   nav{
     position:sticky;top:0;z-index:50;
     display:flex;align-items:center;justify-content:space-between;
     padding:14px 24px;
-    background:rgba(10,15,28,.7);backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--border);transition:.3s;
+    background:rgba(13,31,31,.8);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+    transition:.3s;
   }
-  body.light nav{background:rgba(255,255,255,.7)}
-  .logo{font-weight:bold;font-size:1.2rem;color:var(--accent)}
+  .logo{font-weight:bold;font-size:1.2rem;color:var(--aqua)}
   .nav-links{display:flex;gap:22px;font-size:.95rem}
-  .nav-links a:hover{color:var(--accent)}
+  .nav-links a:hover{color:var(--aqua)}
   .nav-actions{display:flex;gap:10px;align-items:center}
   .icon-btn{
     background:var(--card);border:1px solid var(--border);color:var(--text);
     width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1rem;
   }
-  .icon-btn:hover{border-color:var(--accent)}
+  .icon-btn:hover{border-color:var(--aqua)}
   .burger{display:none;background:none;border:none;color:var(--text);font-size:1.6rem;cursor:pointer}
 
   /* ===== Hero ===== */
@@ -44,22 +55,22 @@
   .badge{
     display:inline-block;padding:6px 16px;border-radius:99px;
     background:var(--card);border:1px solid var(--border);
-    color:var(--accent);font-size:.85rem;margin-bottom:20px;
+    color:var(--aqua);font-size:.85rem;margin-bottom:20px;
   }
   header h1{
     font-size:clamp(1.8rem,5vw,3rem);margin-bottom:14px;
-    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    background:linear-gradient(90deg,var(--aqua),var(--aqua-soft));
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
   header p{color:var(--muted);max-width:600px;margin:0 auto 26px;line-height:1.9}
   .cta{
     display:inline-block;padding:12px 28px;border-radius:12px;
-    background:linear-gradient(90deg,var(--accent),var(--accent2));
-    color:#fff;font-weight:bold;transition:.2s;
+    background:linear-gradient(90deg,var(--aqua),var(--aqua-deep));
+    color:#0d1f1f;font-weight:bold;transition:.2s;
   }
-  .cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(56,189,248,.3)}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(127,212,212,.3)}
   .stats{display:flex;justify-content:center;gap:40px;margin-top:50px;flex-wrap:wrap}
-  .stat b{display:block;font-size:1.8rem;color:var(--accent)}
+  .stat b{display:block;font-size:1.8rem;color:var(--aqua)}
   .stat span{color:var(--muted);font-size:.85rem}
 
   /* ===== بخش‌ها ===== */
@@ -67,55 +78,57 @@
   .section-title{font-size:1.5rem;margin-bottom:8px}
   .section-sub{color:var(--muted);margin-bottom:30px;font-size:.9rem}
 
-  /* ===== ۳. جستجو + فیلتر ===== */
+  /* ===== جستجو + فیلتر ===== */
   .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
   .search{
     flex:1;min-width:200px;padding:12px 16px;border-radius:12px;
     background:var(--card);border:1px solid var(--border);color:var(--text);
   }
+  .search::placeholder{color:var(--muted)}
   .filter{
     padding:10px 18px;border-radius:12px;background:var(--card);
     border:1px solid var(--border);color:var(--text);cursor:pointer;font-size:.85rem;
   }
-  .filter.active{background:var(--accent);color:#001;border-color:var(--accent);font-weight:bold}
+  .filter.active{background:var(--aqua);color:#0d1f1f;border-color:var(--aqua);font-weight:bold}
 
-  /* ===== ۲. کارت‌های بازی ===== */
+  /* ===== کارت‌های بازی ===== */
   .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
   .game{
     background:var(--card);border:1px solid var(--border);border-radius:18px;
     padding:22px;transition:.25s;position:relative;overflow:hidden;
   }
   .game:hover{
-    transform:translateY(-6px);border-color:var(--accent);
-    box-shadow:0 14px 40px rgba(0,0,0,.35);
+    transform:translateY(-6px);border-color:var(--aqua);
+    box-shadow:0 14px 40px rgba(0,0,0,.4);
   }
-  .game .tag{font-size:.75rem;color:var(--accent);letter-spacing:1px}
+  .game .tag{font-size:.75rem;color:var(--aqua);letter-spacing:1px}
   .game h3{margin:10px 0 6px;font-size:1.15rem}
   .game p{color:var(--muted);font-size:.88rem;line-height:1.7;margin-bottom:16px}
   .progress{height:6px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-bottom:14px}
-  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--aqua),var(--aqua-soft))}
   .play-btn{
-    padding:8px 18px;border-radius:10px;border:1px solid var(--accent);
-    background:transparent;color:var(--accent);cursor:pointer;font-size:.85rem;
+    padding:8px 18px;border-radius:10px;border:1px solid var(--aqua);
+    background:transparent;color:var(--aqua);cursor:pointer;font-size:.85rem;
+    transition:.2s;
   }
-  .play-btn:hover{background:var(--accent);color:#001}
+  .play-btn:hover{background:var(--aqua);color:#0d1f1f}
 
-  /* ===== ۴. لیدربرد ===== */
+  /* ===== لیدربرد ===== */
   .leader{display:grid;gap:10px}
   .row{
     display:flex;align-items:center;gap:14px;padding:14px 18px;
     background:var(--card);border:1px solid var(--border);border-radius:14px;
   }
-  .row .rank{font-weight:bold;color:var(--accent);width:28px}
+  .row .rank{font-weight:bold;color:var(--aqua);width:28px}
   .row .avatar{
     width:38px;height:38px;border-radius:50%;
-    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    background:linear-gradient(135deg,var(--aqua),var(--aqua-deep));
     display:grid;place-items:center;font-size:1rem;
   }
   .row .name{flex:1}
-  .row .score{color:var(--accent2);font-weight:bold}
+  .row .score{color:var(--aqua-soft);font-weight:bold}
 
-  /* ===== ۱۰. دستاوردها ===== */
+  /* ===== دستاوردها ===== */
   .achievements{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
   .ach{
     background:var(--card);border:1px solid var(--border);border-radius:14px;
@@ -124,7 +137,7 @@
   .ach.locked{opacity:.45}
   .ach .emoji{font-size:1.8rem;display:block;margin-bottom:8px}
 
-  /* ===== ۷. خبرنامه ===== */
+  /* ===== خبرنامه ===== */
   .news{
     background:var(--card);border:1px solid var(--border);
     border-radius:20px;padding:34px;text-align:center;
@@ -134,12 +147,49 @@
     flex:1;min-width:180px;padding:12px 16px;border-radius:12px;
     background:var(--bg2);border:1px solid var(--border);color:var(--text);
   }
+  .news input::placeholder{color:var(--muted)}
   .news button{
     padding:12px 24px;border-radius:12px;border:none;cursor:pointer;
-    background:linear-gradient(90deg,var(--accent),var(--accent2));
-    color:#fff;font-weight:bold;
+    background:linear-gradient(90deg,var(--aqua),var(--aqua-deep));
+    color:#0d1f1f;font-weight:bold;
   }
-  .news .msg{margin-top:14px;font-size:.85rem;color:var(--accent)}
+  .news .msg{margin-top:14px;font-size:.85rem;color:var(--aqua)}
+
+  /* ===== بازی روزانه ===== */
+  .daily-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:30px;
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:24px;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .daily-glow{
+    position:absolute;top:-60px;right:-60px;
+    width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle,var(--aqua),transparent 70%);
+    opacity:.15;pointer-events:none;
+  }
+  .daily-tag{font-size:.75rem;color:var(--aqua);letter-spacing:1px}
+  .daily-side{
+    display:flex;flex-direction:column;gap:14px;
+    align-items:center;text-align:center;
+    min-width:180px;
+  }
+  .daily-box{
+    background:var(--bg2);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:18px 22px;
+    width:100%;
+  }
+  .daily-box .label{font-size:.75rem;color:var(--muted);margin-bottom:8px}
+  .daily-box .value{font-size:1.3rem;font-weight:bold;color:var(--aqua)}
+  .daily-box .value.small{font-size:1.1rem;color:var(--aqua-soft)}
 
   /* ===== فوتر ===== */
   footer{
@@ -147,25 +197,25 @@
     color:var(--muted);font-size:.85rem;
   }
 
-  /* ===== ۸. بازگشت به بالا ===== */
+  /* ===== بازگشت به بالا ===== */
   #topBtn{
     position:fixed;bottom:24px;left:24px;width:46px;height:46px;
     border-radius:50%;border:none;cursor:pointer;
-    background:linear-gradient(135deg,var(--accent),var(--accent2));
-    color:#fff;font-size:1.2rem;opacity:0;pointer-events:none;
+    background:linear-gradient(135deg,var(--aqua),var(--aqua-deep));
+    color:#0d1f1f;font-size:1.2rem;opacity:0;pointer-events:none;
     transition:.3s;z-index:40;
   }
   #topBtn.show{opacity:1;pointer-events:auto}
 
-  /* ===== ۶. برف ===== */
+  /* ===== برف ===== */
   #snow{position:fixed;inset:0;pointer-events:none;z-index:1}
 
-  /* ===== ۵. موسیقی ===== */
+  /* ===== موسیقی ===== */
   #musicBtn{
     position:fixed;bottom:24px;right:24px;width:46px;height:46px;
     border-radius:50%;cursor:pointer;
     background:var(--card);border:1px solid var(--border);
-    color:var(--accent);font-size:1.1rem;z-index:40;
+    color:var(--aqua);font-size:1.1rem;z-index:40;
   }
 
   @media(max-width:720px){
@@ -177,20 +227,23 @@
     .nav-links.open{display:flex}
     .burger{display:block}
     .stats{gap:24px}
+    .daily-card{grid-template-columns:1fr}
+    .daily-side{flex-direction:row;flex-wrap:wrap}
   }
 </style>
 </head>
 <body>
 <canvas id="snow"></canvas>
 
-<!-- ۱. ناوبری -->
+<!-- ناوبری -->
 <nav>
-  <div class="logo">❄ ASHVA</div>
+  <div class="logo">🌊 ASHVA</div>
   <div class="nav-links" id="navLinks">
     <a href="#home">خانه</a>
     <a href="#games">بازی‌ها</a>
     <a href="#news">اخبار</a>
     <a href="#leaderboard">لیدربرد</a>
+    <a href="#daily-game">بازی روزانه</a>
     <a href="#profile">پروفایل</a>
   </div>
   <div class="nav-actions">
@@ -201,7 +254,7 @@
 
 <!-- Hero -->
 <header id="home">
-  <span class="badge">❄ WINTER SEASON 2026 ❄</span>
+  <span class="badge">🌊 AQUA SPLASH 2027 🌊</span>
   <h1>به دنیای ASHVA خوش آمدی</h1>
   <p>جایی برای گیمرها، ماجراجویی‌ها و تجربه‌های فراموش‌نشدنی. دنیای بازی را با ASHVA تجربه کن.</p>
   <a class="cta" href="#games">بیشتر بدانید ←</a>
@@ -212,7 +265,7 @@
   </div>
 </header>
 
-<!-- ۲ و ۳. بازی‌ها با جستجو و فیلتر -->
+<!-- بازی‌ها -->
 <section id="games">
   <h2 class="section-title">🎮 دنیای بازی‌ها</h2>
   <p class="section-sub">بازی‌های مورد علاقه‌ات را پیدا کن.</p>
@@ -253,13 +306,13 @@
   <h2 class="section-title">📰 آخرین اخبار</h2>
   <p class="section-sub">جدیدترین اتفاقات دنیای ASHVA.</p>
   <div class="game">
-    <span class="tag">🎄 DECEMBER 2026</span>
-    <h3>تم زمستانی ASHVA منتشر شد!</h3>
-    <p>به مناسبت فصل زمستان، ظاهر سایت ASHVA با حال‌وهوای کریسمس و زمستان طراحی شده است.</p>
+    <span class="tag">🌊 DECEMBER 2026</span>
+    <h3>تم Aqua Splash 2027 فعال شد!</h3>
+    <p>به مناسبت رنگ سال ۲۰۲۷ پنتون، ظاهر سایت ASHVA با حال‌وهوای آبی-سبز و آبگون طراحی شده است.</p>
   </div>
 </section>
 
-<!-- ۴. لیدربرد -->
+<!-- لیدربرد -->
 <section id="leaderboard">
   <h2 class="section-title">🏆 لیدربرد گیمرها</h2>
   <p class="section-sub">برترین بازیکنان این هفته.</p>
@@ -272,7 +325,7 @@
   </div>
 </section>
 
-<!-- ۱۰. دستاوردها -->
+<!-- دستاوردها -->
 <section>
   <h2 class="section-title">🎯 دستاوردها</h2>
   <p class="section-sub">نشان‌هایی که می‌توانی کسب کنی.</p>
@@ -283,6 +336,63 @@
     <div class="ach locked"><span class="emoji">👑</span>قهرمان فصل</div>
     <div class="ach locked"><span class="emoji">💎</span>کلکسیونر</div>
     <div class="ach locked"><span class="emoji">🌌</span>کاشف کهکشان</div>
+  </div>
+</section>
+
+<!-- ===== بازی روزانه ===== -->
+<section id="daily-game">
+  <h2 class="section-title">🎯 بازی روزانه</h2>
+  <p class="section-sub">هر روز یه بازی جدید، هر روز یه جایزه!</p>
+
+  <div class="daily-card">
+    <div class="daily-glow"></div>
+
+    <div>
+      <span class="daily-tag">🔥 DAILY CHALLENGE</span>
+      <h3 style="margin:10px 0 8px;font-size:1.3rem;">
+        بازی امروز: <span id="dailyGameName" style="color:var(--aqua);">Action World</span>
+      </h3>
+      <p style="color:var(--muted);font-size:.9rem;line-height:1.8;margin-bottom:16px;">
+        امروز فرصت داری تا رکورد جدیدی ثبت کنی و جایزه ویژه روزانه رو بگیری.
+      </p>
+
+      <div style="
+        display:inline-flex;align-items:center;gap:8px;
+        padding:8px 16px;border-radius:99px;
+        background:var(--bg2);border:1px solid var(--border);
+        font-size:.85rem;margin-bottom:16px;
+      ">
+        🔥 استریک: <b id="streakCount" style="color:var(--aqua);">۰</b> روز پیوسته
+      </div>
+
+      <div style="margin-bottom:16px;">
+        <div style="
+          display:flex;justify-content:space-between;
+          font-size:.8rem;color:var(--muted);margin-bottom:6px;
+        ">
+          <span>پیشرفت امروز</span>
+          <span id="dailyProgressText">۰٪</span>
+        </div>
+        <div class="progress" style="margin-bottom:0;">
+          <i id="dailyProgressBar" style="width:0%;transition:width .5s;"></i>
+        </div>
+      </div>
+
+      <button class="play-btn" id="dailyPlayBtn" style="padding:12px 26px;font-size:.95rem;">
+        🎮 بازی روزانه رو شروع کن
+      </button>
+    </div>
+
+    <div class="daily-side">
+      <div class="daily-box">
+        <div class="label">⏳ تا بازی بعدی</div>
+        <div id="countdown" class="value">--:--:--</div>
+      </div>
+      <div class="daily-box">
+        <div class="label">🎁 جایزه امروز</div>
+        <div class="value small">+۵۰۰ سکه</div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -297,7 +407,7 @@
   </div>
 </section>
 
-<!-- ۷. خبرنامه -->
+<!-- خبرنامه -->
 <section>
   <div class="news">
     <h2 class="section-title">📬 عضویت در خبرنامه</h2>
@@ -310,14 +420,13 @@
   </div>
 </section>
 
-<footer>© 2026 ASHVA Gaming — ساخته‌شده با ❄️ و ☕</footer>
+<footer>© 2026 ASHVA Gaming — رنگ سال ۲۰۲۷: Aqua Splash 🌊</footer>
 
-<!-- ۸ و ۵ -->
 <button id="topBtn">↑</button>
 <button id="musicBtn" title="موسیقی">🔇</button>
 
 <script>
-  // ۹. تغییر تم
+  // ===== تغییر تم (روشن/تاریک) =====
   const themeBtn = document.getElementById('themeBtn');
   themeBtn.onclick = () => {
     document.body.classList.toggle('light');
@@ -370,7 +479,7 @@
   });
   topBtn.onclick = () => window.scrollTo({top:0, behavior:'smooth'});
 
-  // موسیقی (آدرس فایل صوتی خودت رو بذار)
+  // موسیقی
   let audio, playing = false;
   document.getElementById('musicBtn').onclick = function(){
     if(!audio){
@@ -382,7 +491,81 @@
     playing = !playing;
   };
 
-  // ۶. برف تعاملی
+  // ===== بازی روزانه =====
+  const dailyGames = [
+    'Action World', 'Space Mission', 'Speed Legends',
+    'Cyber Arena', 'Desert Storm', 'Neon Racer'
+  ];
+  const today = new Date();
+  const todayGame = dailyGames[today.getDate() % dailyGames.length];
+  document.getElementById('dailyGameName').textContent = todayGame;
+
+  let streak = parseInt(localStorage.getItem('ashva-streak') || '0');
+  const lastPlay = localStorage.getItem('ashva-last-play');
+  const todayStr = today.toDateString();
+
+  if(lastPlay && lastPlay !== todayStr){
+    const yesterday = new Date(today);
+    yesterday.setDate(today.getDate() - 1);
+    if(lastPlay !== yesterday.toDateString()) streak = 0;
+  }
+  document.getElementById('streakCount').textContent = streak.toLocaleString('fa-IR');
+
+  let progress = parseInt(localStorage.getItem('ashva-daily-progress') || '0');
+  if(lastPlay !== todayStr) progress = 0;
+
+  function updateProgress(){
+    document.getElementById('dailyProgressBar').style.width = progress + '%';
+    document.getElementById('dailyProgressText').textContent =
+      progress.toLocaleString('fa-IR') + '٪';
+  }
+  updateProgress();
+
+  document.getElementById('dailyPlayBtn').onclick = function(){
+    progress = Math.min(100, progress + 25);
+    localStorage.setItem('ashva-daily-progress', progress);
+    updateProgress();
+
+    if(progress >= 100){
+      if(lastPlay !== todayStr){
+        streak += 1;
+        localStorage.setItem('ashva-streak', streak);
+        localStorage.setItem('ashva-last-play', todayStr);
+        document.getElementById('streakCount').textContent = streak.toLocaleString('fa-IR');
+      }
+      this.textContent = '✅ امروز کامل شد! فردا برگرد';
+      this.disabled = true;
+      this.style.opacity = '.6';
+      this.style.cursor = 'default';
+    } else {
+      this.textContent = '🎮 ادامه بده (' + progress.toLocaleString('fa-IR') + '٪)';
+    }
+  };
+
+  if(progress >= 100 && lastPlay === todayStr){
+    const btn = document.getElementById('dailyPlayBtn');
+    btn.textContent = '✅ امروز کامل شد! فردا برگرد';
+    btn.disabled = true;
+    btn.style.opacity = '.6';
+    btn.style.cursor = 'default';
+  }
+
+  function updateCountdown(){
+    const now = new Date();
+    const midnight = new Date(now);
+    midnight.setHours(24, 0, 0, 0);
+    const diff = midnight - now;
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    const pad = n => String(n).padStart(2, '0');
+    document.getElementById('countdown').textContent =
+      pad(h) + ':' + pad(m) + ':' + pad(s);
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ===== برف =====
   const canvas = document.getElementById('snow');
   const ctx = canvas.getContext('2d');
   let flakes = [];
@@ -403,7 +586,7 @@
 
   (function draw(){
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = 'rgba(255,255,255,.75)';
+    ctx.fillStyle = 'rgba(127,212,212,.55)';
     flakes.forEach(f => {
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
@@ -419,4 +602,4 @@
   })();
 </script>
 </body>
-</html>
+  </html>
